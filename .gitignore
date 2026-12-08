@@ -3,6 +3,7 @@ dist/
 .env*
 !.env.example
 .next/
+.vercel/
 results/*
 !results/.gitkeep
 .terraform/

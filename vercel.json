@@ -1,0 +1,12 @@
+{
+  "functions": {
+    "api/queues/audit.ts": {
+      "experimentalTriggers": [
+        {
+          "type": "queue/v2beta",
+          "topic": "tenantflow-audit"
+        }
+      ]
+    }
+  }
+}

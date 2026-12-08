@@ -2,10 +2,14 @@
   "name": "tenantflow",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json && cp src/rate-limit/token-bucket.lua dist/rate-limit/",
     "start": "node dist/main.js",
     "start:dev": "ts-node-dev --respawn src/main.ts",
+    "migrate": "node dist/migrate.js",
     "test:e2e": "node test/e2e.mjs",
     "load": "bash scripts/run-load.sh",
     "worker": "node dist/worker.js",
@@ -17,6 +21,7 @@
     "@nestjs/common": "^10.3.0",
     "@nestjs/core": "^10.3.0",
     "@nestjs/platform-express": "^10.3.0",
+    "@vercel/queue": "^0.11.1",
     "bcryptjs": "^2.4.3",
     "cookie-parser": "^1.4.6",
     "helmet": "^7.1.0",

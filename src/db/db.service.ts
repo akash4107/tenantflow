@@ -7,9 +7,9 @@ export const tenantStore = new AsyncLocalStorage<{ client: PoolClient }>();
 @Injectable()
 export class DbService implements OnModuleDestroy {
   /** RLS-enforced role. */
-  private appPool = new Pool({ connectionString: process.env.DATABASE_URL, max: 20 });
+  private appPool = new Pool({ connectionString: process.env.DATABASE_URL, max: Number(process.env.PG_POOL_MAX) || 20 });
   /** BYPASSRLS role: only for auth lookups, webhooks, audit worker. */
-  private adminPool = new Pool({ connectionString: process.env.ADMIN_DATABASE_URL, max: 10 });
+  private adminPool = new Pool({ connectionString: process.env.ADMIN_DATABASE_URL, max: Number(process.env.ADMIN_PG_POOL_MAX) || 10 });
 
   /** Run fn inside a transaction bound to the tenant. set_config(..., true) == SET LOCAL, but parameterized (no SQL injection). */
   async tenantTx<T>(tenantId: string, fn: () => Promise<T>): Promise<T> {
