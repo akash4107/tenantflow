@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: tenantflow }
+    ports: ["5432:5432"]
+    volumes: ["./db/init:/docker-entrypoint-initdb.d", "./scripts:/scripts"]
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+  localstack:
+    image: localstack/localstack:3
+    environment: { SERVICES: sqs }
+    ports: ["4566:4566"]

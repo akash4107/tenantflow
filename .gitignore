@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env*
+!.env.example
+.next/
+results/*
+!results/.gitkeep
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.log
